@@ -1,30 +1,30 @@
 class FastResume < Formula
   desc "Fuzzy finder for coding agent session history"
   homepage "https://github.com/angristan/fast-resume"
-  version "2.16.0"
+  version "2.17.0"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/angristan/fast-resume/releases/download/v#{version}/fast-resume-#{version}-macos-arm64.tar.gz"
-      sha256 "25eaa13d95da41356177b1e31be56942b099299edd50a63e1aaeffba71d1edfa"
+      sha256 "b8e4c82210ca78b269babb412a0e3df14380af412314bdfe9845cf78865c9787"
     end
 
     on_intel do
       url "https://github.com/angristan/fast-resume/releases/download/v#{version}/fast-resume-#{version}-macos-x86_64.tar.gz"
-      sha256 "28ec202e044f0ee0ec2a078ffc3a7892fa5dd7de862f1dd88a300d4117c0ec81"
+      sha256 "79a76c954e6fc554ed1c662eafe1a7e99c323fc71d963769d3d68d9c915de393"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/angristan/fast-resume/releases/download/v#{version}/fast-resume-#{version}-linux-arm64.tar.gz"
-      sha256 "944a3fe95eca826c1f5688b2827ccd378f6c10b576dbc5abfcc47eb6776c32fa"
+      sha256 "63b37ccdcaa04154c7df9cf4cb3a24bfac85834d4c6eaa0577fe1760d79a8ef9"
     end
 
     on_intel do
       url "https://github.com/angristan/fast-resume/releases/download/v#{version}/fast-resume-#{version}-linux-x86_64.tar.gz"
-      sha256 "698c698b37f7e2839a3434b62ed259059fe12b44d8e9e59b804cddffcc89d185"
+      sha256 "d1aec760172a873fc156a1f541a45bb55cc5fd01de599c3665ece804be1c0831"
     end
   end
 

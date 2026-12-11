@@ -23,20 +23,16 @@ cat >"$formula" <<EOF
 class Ncda < Formula
   desc "Terminal monitor for live Linux file I/O with ncdu-like navigation"
   homepage "https://github.com/${repo}"
-  version "${version}"
+  url "https://github.com/${repo}/releases/download/v${version}/ncda-${version}-linux-x86_64.tar.gz"
+  sha256 "${linux_x86_64_sha}"
   license "MIT"
 
   depends_on :linux
 
   on_linux do
     on_arm do
-      url "https://github.com/${repo}/releases/download/v#{version}/ncda-#{version}-linux-arm64.tar.gz"
+      url "https://github.com/${repo}/releases/download/v${version}/ncda-${version}-linux-arm64.tar.gz"
       sha256 "${linux_arm64_sha}"
-    end
-
-    on_intel do
-      url "https://github.com/${repo}/releases/download/v#{version}/ncda-#{version}-linux-x86_64.tar.gz"
-      sha256 "${linux_x86_64_sha}"
     end
   end
 

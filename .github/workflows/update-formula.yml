@@ -22,6 +22,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - uses: Homebrew/actions/setup-homebrew@main
+
       - name: Update formula
         run: |
           FORMULA="${{ github.event.client_payload.formula || inputs.formula }}"
@@ -32,7 +34,8 @@ jobs:
           # Run the update script for this formula
           bash "scripts/update-${FORMULA}.sh" "$VERSION"
 
-      - name: Commit and push
+      - name: Commit
+        id: commit
         run: |
           FORMULA="${{ github.event.client_payload.formula || inputs.formula }}"
           VERSION="${{ github.event.client_payload.version || inputs.version }}"
@@ -44,5 +47,15 @@ jobs:
             echo "Already up to date"
           else
             git commit -m "${FORMULA} ${VERSION}"
-            git push
+            echo "changed=true" >>"$GITHUB_OUTPUT"
           fi
+
+      # Pushes made with GITHUB_TOKEN do not trigger the Check workflow,
+      # so check the tap here before pushing.
+      - name: Tap and load every formula and cask
+        if: steps.commit.outputs.changed == 'true'
+        run: scripts/check-tap.sh
+
+      - name: Push
+        if: steps.commit.outputs.changed == 'true'
+        run: git push

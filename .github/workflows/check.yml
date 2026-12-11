@@ -1,0 +1,25 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check tap
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: Homebrew/actions/setup-homebrew@main
+
+      - name: Check style
+        run: brew style Formula Casks
+
+      - name: Tap and load every formula and cask
+        run: scripts/check-tap.sh

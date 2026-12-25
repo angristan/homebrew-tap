@@ -18,10 +18,10 @@ permissions:
 jobs:
   update:
     name: Update ${{ github.event.client_payload.formula || inputs.formula }}
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-
+      # Homebrew checks out the tap itself, without a tracking branch.
       - uses: Homebrew/actions/setup-homebrew@main
 
       - name: Update formula
@@ -58,4 +58,8 @@ jobs:
 
       - name: Push
         if: steps.commit.outputs.changed == 'true'
-        run: git push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git push origin HEAD:main
